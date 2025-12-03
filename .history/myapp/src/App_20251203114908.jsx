@@ -1,0 +1,428 @@
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+
+function App() {
+
+  return (
+    <>
+
+    </>
+  )
+}
+
+export default App
+
+
+
+
+// 🟦 1) “async – makes a function return a promise”
+// ✔ Tərcümə:
+
+// async — funksiyanı Promise qaytaran funksiyaya çevirir.
+
+// ✔ Sadə izah:
+
+// Sən bir funksiyanın əvvəlində async yazanda:
+
+// async function test() {}
+
+
+// React, JS və bütün sistem bilir ki:
+
+// ➡️ Bu funksiya həmişə Promise qaytaracaq.
+
+// Hətta sən heç nə yazmasan belə:
+
+// async function test() {
+//   return 5;
+// }
+
+
+// Bu avtomatik olaraq buna çevrilir:
+
+// function test() {
+//   return Promise.resolve(5);
+// }
+
+
+// Yəni async = “bu funksiya Promise-dir”.
+
+// 🟩 2) “await – makes an async function wait for a promise”
+// ✔ Tərcümə:
+
+// await — async funksiyanın Promise-in bitməsini gözləməsinə səbəb olur.
+
+// ✔ Sadə izah:
+
+// Sən async funksiyanın içində await yazanda:
+
+// await fetch("api-url");
+
+
+// Demək istəyirsən ki:
+
+// ➡️ “Bu Promise hazır olana qədər burda dayan, sonra davam et”.
+
+// Ancaq bu gözləmə yalnız həmin async funksiyanın içində olur, bütün proqramı dayandırmır.
+
+
+
+
+// 🔵 Promise nədir?
+
+// Promise = gələcəkdə hazır olacaq nəticəni təmsil edən obyekt.
+
+// Yəni Promise sənə deyir:
+
+// “Mən nəticəni indi verə bilmirəm, amma gələcəkdə verəcəyəm.”
+
+
+
+
+// 1️⃣ Sync (Synchronous) qaydalar
+
+// Əməliyyatlar ardıcıl işləyir.
+
+// Növbəti əməliyyat öncəki bitməyincə başlamır.
+
+// Uzun əməliyyat varsa, proqram bloklanır (donur).
+
+// Sadə və başa düşüləndir, amma böyük və uzun əməliyyatlarda proqram cavabsız qala bilər.
+
+
+
+
+// 2️⃣ Async (Asynchronous) qaydalar
+
+// Əməliyyatlar bloklamadan paralel işləyə bilər.
+
+// async funksiyanın içində await istifadə oluna bilər.
+
+// await yalnız funksiyanın içini bloklayır, amma proqramın qalan hissəsi işləməyə davam edir.
+
+// Uzun əməliyyatlarda proqram cavabsız qalmır, digər işlər paralel aparılır.
+
+// Kod nümunəsi:
+
+// console.log("1");
+
+// async function fetchData() {
+//   console.log("2 - Fetch başladı");
+//   let response = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+//   let data = await response.json();
+//   console.log("3 - Fetch bitdi", data);
+// }
+
+// fetchData();
+// console.log("4 - Bu fetch bitmədən yazıldı");
+
+
+// Çıxış (təxmini):
+
+// 1
+// 2 - Fetch başladı
+// 4 - Bu fetch bitmədən yazıldı
+// 3 - Fetch bitdi { ... }
+
+// Görürsən ki, fetch bitmədən proqram davam edir (4 çap olunur).
+
+// Amma fetchData içindəki console.log("3 ...") yalnız fetch bitəndən sonra işə düşür.
+
+
+
+// Server 1 → 1–10 arasında random ədəd, 2 saniyə gecikmə
+function server1() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const num = Math.floor(Math.random() * 10) + 1;
+      console.log("Server 1:", num);
+      resolve(num);
+    }, 2000);
+  });
+}
+
+// Server 2 → 1–10 arasında random ədəd, 3 saniyə gecikmə
+function server2() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const num = Math.floor(Math.random() * 10) + 1;
+      console.log("Server 2:", num);
+      resolve(num);
+    }, 3000);
+  });
+}
+
+// Server 3 → 1–10 arasında random ədəd, 1 saniyə gecikmə
+ 
+
+
+const result=async()=>{
+  const num1=await server1()
+  const num2=await server2()
+  const num3=await server3()
+  console.log("Cəm:", num1 + num2 + num3);
+
+}
+
+result();
+console.log("Bu mesaj fetch bitmədən yazılacaq");
+
+
+
+// Bəli, düz başa düşdün! 😄
+
+// Tam olaraq belədir:
+
+// Serverə sorğu atanda cavab dərhal gəlmir, çünki:
+
+// Data böyük ola bilər.
+
+// İnternet yavaşdır və ya paketlər itə bilər.
+
+// Server yüklüdür və cavab gecikə bilər.
+
+// Əgər biz synchronous (bloklayan) üsuldan istifadə etsək:
+
+// Proqram donacaq, UI işləməyəcək, istifadəçi gözləməli olacaq.
+
+// Async/await istifadə etməklə:
+
+// Sorğunu göndəririk və cavabı gözləyirik (await), amma proqramın qalan hissəsi işləməyə davam edir.
+
+// İstifadəçi interfeysi cavabdeh qalır və digər əməliyyatlar paralel gedə bilir.
+
+// 💡 Sadə analogiya:
+
+// Dostuna mesaj atırsan və cavabı gözləyirsən (await)
+
+// Amma eyni vaxtda musiqi dinləyə, digər işləri görə bilirsən (proqramın qalan hissəsi bloklanmır)
+
+// Yəni async + await-in məqsədi məhz server cavabının gecikməsinə hazırlıqlı olmaq və proqramı donmadan işlətməkdir.
+
+
+
+// Server → məlumat saxlayan və işləyən yer
+
+// API → serverə sorğu göndərmək üçün “qapı”
+
+// Müştəri → sorğu göndərir, cavab alır
+
+
+//EndPoint nedir??
+
+
+
+// Funksiya:
+// function server3() {
+//   return new Promise((resolve) => {
+//     setTimeout(() => {
+//       const num = Math.floor(Math.random() * 10) + 1;
+//       console.log("Server 3:", num);
+//       resolve(num);
+//     }, 1000);
+//   });
+// }
+
+// 1️⃣ new Promise(...) nə edir?
+
+// Promise → JavaScript-də gələcəkdə tamamlanacaq əməliyyatı təmsil edən obyektdir.
+
+// Promise üç vəziyyətdə ola bilər:
+
+// Pending (gözləyir) → əməliyyat hələ bitməyib
+
+// Resolved (uğurla tamamlandı) → əməliyyat uğurla tamamlandı
+
+// Rejected (səhv oldu) → əməliyyat səhv ilə bitdi
+
+// Burada new Promise yaratmaqla biz fetch-in təbiətini təqlid edirik: fetch də Promise qaytarır, çünki cavab dərhal gəlmir.
+
+// 2️⃣ setTimeout(...) nə edir?
+
+// setTimeout → müəyyən vaxtdan sonra bir əmri icra edir.
+
+// Misalda 1000 millisaniyə (1 saniyə) gecikmə var.
+
+// Bu simulyasiya edir ki, server cavabı dərhal gəlmir, fetch də həmişə bir az gecikir (internet və server səbəbi ilə).
+
+// 3️⃣ Math.floor(Math.random() * 10) + 1
+
+// Bu hissə → 1–10 arasında random ədəd yaradır, yəni serverdən gələcək məlumatın “məzmununu” təqlid edir.
+
+// Real fetch API cavabında isə server JSON və ya digər məlumat göndərir.
+
+// 4️⃣ resolve(num)
+
+// Promise tamamlananda resolve çağırılır və nəticə (num) await ilə alınmağa hazır olur.
+
+// Misal:
+
+// async function getNum() {
+//   const n = await server3();
+//   console.log("Nəticə:", n);
+// }
+
+// getNum();
+
+
+// Burada await → server3 bitənə qədər gözləyir, sonra nəticəni alır.
+
+
+
+
+
+// 🔹 Sual: Niyə biz adi dəyişənlə (let, const) UI-ni avtomatik yeniləyə bilmirik?
+
+// React UI-ni yalnız state və props dəyişdikdə yeniləyir
+
+// Adi dəyişənlər (let, const) React tərəfindən izlənilmir
+
+// Ona görə adi dəyişəni dəyişdirsən belə, React komponenti yenidən render etmir → UI dəyişmir
+
+//Bu problemin helli useState isletmekdir.
+
+
+
+// 🔹 1️⃣ setState “əsasən asinxron işləyir”
+
+// setState dəyişiklik dərhal state-ə tətbiq etmir, React onu batch edib render zamanı tətbiq edir.
+
+// Yəni əgər dərhal console.log(count) yazsan, əvvəlki dəyəri görəcəksən, yeni dəyəri yox:
+
+// const [count, setCount] = useState(0);
+
+// const increment = () => {
+//   setCount(count + 1);
+//   console.log(count); // hələ də 0 görəcəksən
+// };
+
+
+// React burada state update-i planlayır, amma dərhal tətbiq etmir → buna görə “async kimi davranır”
+
+// 🔹 2️⃣ Niyə “async” deyil əslində?
+
+// setState Promise qaytarmır
+
+// Ona görə JS await setCount(...) işləməz
+
+// Sadəcə React state update-i asinxron batch olunur → UI render zamanı tətbiq edilir
+
+// 🔹 3️⃣ setState-in düzgün istifadəsi
+
+// Əgər əvvəlki state-dən asılı olursansa, callback funksiyası istifadə et:
+
+// setCount(prevCount => prevCount + 1);
+
+
+// prevCount → React-in son saxladığı state
+
+// Bu üsul async batch render ilə uyğundur və səhvləri aradan qaldırır
+
+
+
+
+🔹 Batching nədir?
+
+Batching = birdən çox setState əməliyyatını bir yerdə toplamaq və tək renderdə tətbiq etmək.
+
+React-da state update-ləri (setState / useState) dərhal UI-yə tətbiq olunmur.
+
+Əgər bir neçə setState çağırışı varsa, React onları batch edir → tək renderdə bütün dəyişiklikləri tətbiq edir.
+
+Məqsəd: performansı artırmaq, artıq render-lərin qarşısını almaq.
+
+🔹 Sadə misal
+const increment = () => {
+  setCount(prev => prev + 1);
+  setCount(prev => prev + 2);
+  setCount(prev => prev + 3);
+};
+
+
+React bütün setCount çağırışlarını batch edir
+
+Komponent yalnız bir dəfə render olunur
+
+Son state → prev + 6 (1+2+3)
+
+🔹 Batching olmadan (təxmin)
+setCount(count + 1);
+setCount(count + 2);
+setCount(count + 3);
+
+
+Əgər batch olmasa → hər setState ayrı render yaradır
+
+UI üç dəfə yenilənir → performans azalır
+
+Batch-lənmiş React isə hamısını bir yerdə tətbiq edir → yalnız tək render
+
+🔹 Niyə prev istifadə olunur?
+
+Batch edildiyi üçün bir neçə setState hələ son state-i görmədən işləyir
+
+Əvvəlki state-dən asılı əməliyyatlarda prev callback funksiyası istifadə etmək lazımdır:
+
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+
+
+Hər çağırış prev-dən başlanır, düzgün nəticə alınır
+
+🔹 Xülasə
+Nöqtə	İzah
+Batching	Bir neçə state update-in tək renderdə birləşdirilməsi
+Məqsəd	Performansı artırmaq, lazımsız render-ləri önləmək
+Prev istifadə	Batch-lənmiş setState-lərdə əvvəlki state-dən asılı əməliyyatlarda doğru nəticə üçün vacibdir
+
+İstəsən mən bunu vizual nümunə + UI nəticəsi ilə göstərim, ki, batch zamanı setState-lərin necə işlədiyini gözlə görə biləsən.
+
+Bunu edim?
+
+You said:
+bu setstateler ferqli de ola biler de 
+ChatGPT said:
+
+Bəli, setState-lər fərqli state-lərə də ola bilər və batching hələ də işləyir. Gəlin bunu izah edim.
+
+🔹 Misal: 3 fərqli state
+const [count, setCount] = useState(0);
+const [likes, setLikes] = useState(0);
+const [views, setViews] = useState(0);
+
+const updateAll = () => {
+  setCount(prev => prev + 1);
+  setLikes(prev => prev + 2);
+  setViews(prev => prev + 3);
+};
+
+🔹 Nə baş verir
+
+updateAll çağırılır
+
+React hamısını batch edir → bütün state-lər bir yerdə tətbiq olunur
+
+Komponent yalnız bir dəfə render olunur
+
+Son nəticə:
+
+count = əvvəlki count + 1
+
+likes = əvvəlki likes + 2
+
+views = əvvəlki views + 3
+
+🔹 Vacib məqamlar
+
+Batch tək state-lər üçün deyil, fərqli state-lər üçün də işləyir
+
+Hər state update callback ilə (prev) istifadə olunarsa, nəticə doğru və predictable olur
+
+UI yalnız bir dəfə yenilənir, performans itmir
+
+🔹 Qısaca
+
+✅ React-da batching hər bir state update üçün işləyir, eyni komponentdə fərqli state-lər olsa da
+✅ Əvvəlki dəyərdən asılı update-lərdə prev callback istifadə etmək vacibdir

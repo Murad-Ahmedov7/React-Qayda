@@ -1,0 +1,274 @@
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+
+function App() {
+
+  return (
+    <>
+
+    </>
+  )
+}
+
+export default App
+
+
+
+
+// 🟦 1) “async – makes a function return a promise”
+// ✔ Tərcümə:
+
+// async — funksiyanı Promise qaytaran funksiyaya çevirir.
+
+// ✔ Sadə izah:
+
+// Sən bir funksiyanın əvvəlində async yazanda:
+
+// async function test() {}
+
+
+// React, JS və bütün sistem bilir ki:
+
+// ➡️ Bu funksiya həmişə Promise qaytaracaq.
+
+// Hətta sən heç nə yazmasan belə:
+
+// async function test() {
+//   return 5;
+// }
+
+
+// Bu avtomatik olaraq buna çevrilir:
+
+// function test() {
+//   return Promise.resolve(5);
+// }
+
+
+// Yəni async = “bu funksiya Promise-dir”.
+
+// 🟩 2) “await – makes an async function wait for a promise”
+// ✔ Tərcümə:
+
+// await — async funksiyanın Promise-in bitməsini gözləməsinə səbəb olur.
+
+// ✔ Sadə izah:
+
+// Sən async funksiyanın içində await yazanda:
+
+// await fetch("api-url");
+
+
+// Demək istəyirsən ki:
+
+// ➡️ “Bu Promise hazır olana qədər burda dayan, sonra davam et”.
+
+// Ancaq bu gözləmə yalnız həmin async funksiyanın içində olur, bütün proqramı dayandırmır.
+
+
+
+
+// 🔵 Promise nədir?
+
+// Promise = gələcəkdə hazır olacaq nəticəni təmsil edən obyekt.
+
+// Yəni Promise sənə deyir:
+
+// “Mən nəticəni indi verə bilmirəm, amma gələcəkdə verəcəyəm.”
+
+
+
+
+// 1️⃣ Sync (Synchronous) qaydalar
+
+// Əməliyyatlar ardıcıl işləyir.
+
+// Növbəti əməliyyat öncəki bitməyincə başlamır.
+
+// Uzun əməliyyat varsa, proqram bloklanır (donur).
+
+// Sadə və başa düşüləndir, amma böyük və uzun əməliyyatlarda proqram cavabsız qala bilər.
+
+
+
+
+// 2️⃣ Async (Asynchronous) qaydalar
+
+// Əməliyyatlar bloklamadan paralel işləyə bilər.
+
+// async funksiyanın içində await istifadə oluna bilər.
+
+// await yalnız funksiyanın içini bloklayır, amma proqramın qalan hissəsi işləməyə davam edir.
+
+// Uzun əməliyyatlarda proqram cavabsız qalmır, digər işlər paralel aparılır.
+
+// Kod nümunəsi:
+
+// console.log("1");
+
+// async function fetchData() {
+//   console.log("2 - Fetch başladı");
+//   let response = await fetch("https://jsonplaceholder.typicode.com/todos/1");
+//   let data = await response.json();
+//   console.log("3 - Fetch bitdi", data);
+// }
+
+// fetchData();
+// console.log("4 - Bu fetch bitmədən yazıldı");
+
+
+// Çıxış (təxmini):
+
+// 1
+// 2 - Fetch başladı
+// 4 - Bu fetch bitmədən yazıldı
+// 3 - Fetch bitdi { ... }
+
+// Görürsən ki, fetch bitmədən proqram davam edir (4 çap olunur).
+
+// Amma fetchData içindəki console.log("3 ...") yalnız fetch bitəndən sonra işə düşür.
+
+
+
+// Server 1 → 1–10 arasında random ədəd, 2 saniyə gecikmə
+function server1() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const num = Math.floor(Math.random() * 10) + 1;
+      console.log("Server 1:", num);
+      resolve(num);
+    }, 2000);
+  });
+}
+
+// Server 2 → 1–10 arasında random ədəd, 3 saniyə gecikmə
+function server2() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const num = Math.floor(Math.random() * 10) + 1;
+      console.log("Server 2:", num);
+      resolve(num);
+    }, 3000);
+  });
+}
+
+// Server 3 → 1–10 arasında random ədəd, 1 saniyə gecikmə
+ 
+
+
+const result=async()=>{
+  const num1=await server1()
+  const num2=await server2()
+  const num3=await server3()
+  console.log("Cəm:", num1 + num2 + num3);
+
+}
+
+result();
+console.log("Bu mesaj fetch bitmədən yazılacaq");
+
+
+
+// Bəli, düz başa düşdün! 😄
+
+// Tam olaraq belədir:
+
+// Serverə sorğu atanda cavab dərhal gəlmir, çünki:
+
+// Data böyük ola bilər.
+
+// İnternet yavaşdır və ya paketlər itə bilər.
+
+// Server yüklüdür və cavab gecikə bilər.
+
+// Əgər biz synchronous (bloklayan) üsuldan istifadə etsək:
+
+// Proqram donacaq, UI işləməyəcək, istifadəçi gözləməli olacaq.
+
+// Async/await istifadə etməklə:
+
+// Sorğunu göndəririk və cavabı gözləyirik (await), amma proqramın qalan hissəsi işləməyə davam edir.
+
+// İstifadəçi interfeysi cavabdeh qalır və digər əməliyyatlar paralel gedə bilir.
+
+// 💡 Sadə analogiya:
+
+// Dostuna mesaj atırsan və cavabı gözləyirsən (await)
+
+// Amma eyni vaxtda musiqi dinləyə, digər işləri görə bilirsən (proqramın qalan hissəsi bloklanmır)
+
+// Yəni async + await-in məqsədi məhz server cavabının gecikməsinə hazırlıqlı olmaq və proqramı donmadan işlətməkdir.
+
+
+
+// Server → məlumat saxlayan və işləyən yer
+
+// API → serverə sorğu göndərmək üçün “qapı”
+
+// Müştəri → sorğu göndərir, cavab alır
+
+
+//EndPoint nedir??
+
+
+
+// Funksiya:
+// function server3() {
+//   return new Promise((resolve) => {
+//     setTimeout(() => {
+//       const num = Math.floor(Math.random() * 10) + 1;
+//       console.log("Server 3:", num);
+//       resolve(num);
+//     }, 1000);
+//   });
+// }
+
+// 1️⃣ new Promise(...) nə edir?
+
+// Promise → JavaScript-də gələcəkdə tamamlanacaq əməliyyatı təmsil edən obyektdir.
+
+// Promise üç vəziyyətdə ola bilər:
+
+// Pending (gözləyir) → əməliyyat hələ bitməyib
+
+// Resolved (uğurla tamamlandı) → əməliyyat uğurla tamamlandı
+
+// Rejected (səhv oldu) → əməliyyat səhv ilə bitdi
+
+// Burada new Promise yaratmaqla biz fetch-in təbiətini təqlid edirik: fetch də Promise qaytarır, çünki cavab dərhal gəlmir.
+
+// 2️⃣ setTimeout(...) nə edir?
+
+// setTimeout → müəyyən vaxtdan sonra bir əmri icra edir.
+
+// Misalda 1000 millisaniyə (1 saniyə) gecikmə var.
+
+// Bu simulyasiya edir ki, server cavabı dərhal gəlmir, fetch də həmişə bir az gecikir (internet və server səbəbi ilə).
+
+// 3️⃣ Math.floor(Math.random() * 10) + 1
+
+// Bu hissə → 1–10 arasında random ədəd yaradır, yəni serverdən gələcək məlumatın “məzmununu” təqlid edir.
+
+// Real fetch API cavabında isə server JSON və ya digər məlumat göndərir.
+
+// 4️⃣ resolve(num)
+
+// Promise tamamlananda resolve çağırılır və nəticə (num) await ilə alınmağa hazır olur.
+
+// Misal:
+
+// async function getNum() {
+//   const n = await server3();
+//   console.log("Nəticə:", n);
+// }
+
+// getNum();
+
+
+// Burada await → server3 bitənə qədər gözləyir, sonra nəticəni alır.
+
+
+
+// 🔹 Sual: Niyə biz adi dəyişənlə (let, const) UI-ni avtomatik yeniləyə bilmirik?
